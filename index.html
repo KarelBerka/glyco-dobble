@@ -153,12 +153,15 @@
 
             <div class="setting-group">
               <label for="gen-q-select" data-translate="deck_version_label">Verze balíčku</label>
-              <select id="gen-q-select" class="select-control">
-                <option value="3" data-translate="ver_q3">Základní (q=3: 13 sacharidů, 13 karet, 4/karta)</option>
-                <option value="4" selected data-translate="ver_q4">Rozšířený (q=4: 21 sacharidů, 21 karet, 5/karta)</option>
-                <option value="5" data-translate="ver_q5">Pokročilý (q=5: 31 sacharidů, 31 karet, 6/karta)</option>
-                <option value="7" data-translate="ver_q7">SNFG Atlas (q=7: 57 sacharidů, 57 karet, 8/karta)</option>
+              <select id="gen-q-select" class="select-control" style="width: 100%; box-sizing: border-box;">
+                <option value="3" data-translate="gen_ver_q3">Základní (q=3)</option>
+                <option value="4" selected data-translate="gen_ver_q4">Rozšířený (q=4)</option>
+                <option value="5" data-translate="gen_ver_q5">Pokročilý (q=5)</option>
+                <option value="7" data-translate="gen_ver_q7">SNFG Atlas (q=7)</option>
               </select>
+              <div id="gen-q-details" style="margin-top: 6px; font-size: 0.82rem; color: var(--text-muted); font-weight: 600; line-height: 1.3;">
+                21 sacharidů • 21 karet • 5 symbolů na kartě
+              </div>
             </div>
 
             <div class="setting-group">

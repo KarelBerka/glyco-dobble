@@ -66,6 +66,7 @@ const TRANSLATIONS = {
     hero_desc: "Interaktivní trenažér a generátor kariet hry Dobble pro glykonomiku. Poznávejte monosacharidy, disacharidy a oficiální barevné <strong>SNFG symboly</strong>!",
     hero_btn_play: "Hrát Hru", hero_btn_print: "Tisknout Karty",
     deck_version_label: "Verze balíčku",
+    gen_ver_q3: "Základní (q=3)", gen_ver_q4: "Rozšířený (q=4)", gen_ver_q5: "Pokročilý (q=5)", gen_ver_q7: "SNFG Atlas (q=7)",
     ver_basic: "Základní (q=3, 13 cukrů)", ver_extended: "Rozšířený (q=4, 21 cukrů)", ver_complete: "SNFG Atlas (q=7, 57 cukrů)",
     search_placeholder: "Hledat podle názvu, zkratky nebo vzorce...", filter_all: "Všechny",
     btn_print: "Tisknout sadu karet", preview_title: "Náhled karet", btn_regenerate: "Přegenerovat sady",
@@ -77,6 +78,7 @@ const TRANSLATIONS = {
     hero_desc: "Interactive card generator and training deck simulator for glycomics. Practice recognizing monosaccharides, disaccharides, and official colorful <strong>SNFG symbols</strong>!",
     hero_btn_play: "Play Game", hero_btn_print: "Print Cards",
     deck_version_label: "Deck Version",
+    gen_ver_q3: "Basic (q=3)", gen_ver_q4: "Extended (q=4)", gen_ver_q5: "Advanced (q=5)", gen_ver_q7: "SNFG Atlas (q=7)",
     ver_basic: "Basic (q=3, 13 sugars)", ver_extended: "Extended (q=4, 21 sugars)", ver_complete: "SNFG Atlas (q=7, 57 sugars)",
     search_placeholder: "Search by name, code, or formula...", filter_all: "All",
     btn_print: "Print Card Deck", preview_title: "Card Preview", btn_regenerate: "Regenerate Decks",
@@ -88,6 +90,7 @@ const TRANSLATIONS = {
     hero_desc: "Interaktiver Kartengenerator und Trainingssimulator für die Glykomik.",
     hero_btn_play: "Spiel starten", hero_btn_print: "Karten drucken",
     deck_version_label: "Deck-Version",
+    gen_ver_q3: "Basis (q=3)", gen_ver_q4: "Erweitert (q=4)", gen_ver_q5: "Fortgeschritten (q=5)", gen_ver_q7: "SNFG Atlas (q=7)",
     ver_basic: "Basis (q=3, 13 Zucker)", ver_extended: "Erweitert (q=4, 21 Zucker)", ver_complete: "SNFG Atlas (q=7, 57 Zucker)",
     search_placeholder: "Suchen nach Name, Code oder Formel...", filter_all: "Alle",
     btn_print: "Kartensatz drucken", preview_title: "Kartenvorschau", btn_regenerate: "Decks neu generieren",
@@ -99,6 +102,7 @@ const TRANSLATIONS = {
     hero_desc: "Générateur de cartes interactif et entraîneur pour la glycobiologie.",
     hero_btn_play: "Jouer", hero_btn_print: "Imprimer les cartes",
     deck_version_label: "Version du jeu",
+    gen_ver_q3: "De base (q=3)", gen_ver_q4: "Étendu (q=4)", gen_ver_q5: "Avancé (q=5)", gen_ver_q7: "SNFG Atlas (q=7)",
     ver_basic: "De base (q=3, 13 sucres)", ver_extended: "Étendu (q=4, 21 sucres)", ver_complete: "SNFG Atlas (q=7, 57 sucres)",
     search_placeholder: "Rechercher par nom, code...", filter_all: "Tous",
     btn_print: "Imprimer le jeu", preview_title: "Aperçu des cartes", btn_regenerate: "Régénérer",
@@ -172,6 +176,7 @@ function applyLanguageChange(newLang) {
   translatePage();
   renderEncyclopedia("all", "");
   renderHeroCards();
+  updateGenVersionDetails();
   if (activeGameInstance) activeGameInstance.updateLang();
 }
 
@@ -292,6 +297,45 @@ function renderEncyclopedia(filter, query) {
   });
 }
 
+function updateGenVersionDetails() {
+  const genQSelect = document.getElementById("gen-q-select");
+  const detailsEl = document.getElementById("gen-q-details");
+  if (!genQSelect || !detailsEl) return;
+
+  const val = genQSelect.value;
+  const lang = window.currentLang || "cs";
+
+  const detailsMap = {
+    "3": {
+      cs: "13 sacharidů • 13 karet • 4 symboly na kartě",
+      en: "13 sugars • 13 cards • 4 items per card",
+      de: "13 Zucker • 13 Karten • 4 Symbole pro Karte",
+      fr: "13 sucres • 13 cartes • 4 symboles par carte"
+    },
+    "4": {
+      cs: "21 sacharidů • 21 karet • 5 symbolů na kartě",
+      en: "21 sugars • 21 cards • 5 items per card",
+      de: "21 Zucker • 21 Karten • 5 Symbole pro Karte",
+      fr: "21 sucres • 21 cartes • 5 symboles par carte"
+    },
+    "5": {
+      cs: "31 sacharidů • 31 karet • 6 symbolů na kartě",
+      en: "31 sugars • 31 cards • 6 items per card",
+      de: "31 Zucker • 31 Karten • 6 Symbole pro Karte",
+      fr: "31 sucres • 31 cartes • 6 symboles par carte"
+    },
+    "7": {
+      cs: "57 sacharidů • 57 karet • 8 symbolů na kartě",
+      en: "57 sugars • 57 cards • 8 items per card",
+      de: "57 Zucker • 57 Karten • 8 Symbole pro Karte",
+      fr: "57 sucres • 57 cartes • 8 symboles par carte"
+    }
+  };
+
+  const info = detailsMap[val] || detailsMap["4"];
+  detailsEl.textContent = info[lang] || info["cs"];
+}
+
 function initGenerator() {
   const regenerateBtn = document.getElementById("btn-regenerate-deck");
   const printBtn = document.getElementById("btn-print-deck");
@@ -305,8 +349,10 @@ function initGenerator() {
   if (printBtn) printBtn.addEventListener("click", () => window.print());
   
   if (genQSelect) {
+    updateGenVersionDetails();
     genQSelect.addEventListener("change", () => {
       window.currentGlycoVersion = genQSelect.value === "3" ? "basic" : (genQSelect.value === "7" ? "complete" : "extended");
+      updateGenVersionDetails();
       renderGeneratorPreview(true);
     });
   }
