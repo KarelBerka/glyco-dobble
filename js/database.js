@@ -1850,13 +1850,15 @@ const SUGARS = [
  */
 function getSugarName(sugar, lang = "cs") {
   if (!sugar) return "";
+  let name = "";
   switch (lang) {
-    case "cs": return sugar.name;
-    case "de": return sugar.nameDe || sugar.engName;
-    case "fr": return sugar.nameFr || sugar.engName;
+    case "cs": name = sugar.name; break;
+    case "de": name = sugar.nameDe || sugar.engName; break;
+    case "fr": name = sugar.nameFr || sugar.engName; break;
     case "en":
-    default: return sugar.engName;
+    default: name = sugar.engName; break;
   }
+  return name ? name.replace(/-/g, '-<wbr>') : "";
 }
 
 /**
