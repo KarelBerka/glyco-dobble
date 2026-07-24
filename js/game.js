@@ -174,21 +174,21 @@ class GlycoDobbleGame {
       const s = item.symbol;
       const rep = item.repType;
       const rot = rotateEnabled ? Math.floor(Math.random() * 360) : 0;
-      const scale = 0.85 + Math.random() * 0.2;
+      const scale = 1.05 + Math.random() * 0.15;
 
       let content = "";
       let classes = "card-item";
 
       if (rep === 0) content = `<span class="item-text">${getSugarName(s, lang)}</span>`;
-      else if (rep === 1) content = `<span class="item-text">${s.code3}</span>`;
-      else if (rep === 2) content = renderSNFGToSVG(s.snfg, 48, 48);
-      else if (rep === 3) content = renderStructureToSVG(s.structure, 68, 68);
+      else if (rep === 1) content = `<span class="item-code3">${s.code3}</span>`;
+      else if (rep === 2) content = renderSNFGToSVG(s.snfg, 68, 68);
+      else if (rep === 3) content = renderStructureToSVG(s.structure, 92, 92);
       else if (rep === 4) {
         const cleanCode = s.code3.toLowerCase().replace("(", "_").replace(")", "_").replace(":", "_").replace("/", "_");
-        content = `<img src="assets/structures/${cleanCode}.png" style="width:84px;height:84px;object-fit:contain;" onerror="this.style.display='none'">`;
+        content = `<img src="assets/structures/${cleanCode}.png" style="width:105px;height:105px;object-fit:contain;" onerror="this.style.display='none'">`;
       }
       else if (rep === 5) content = `<span class="item-condensed">${s.formula}</span>`;
-      else content = `<span class="item-smiles" style="font-size:0.55rem;word-break:break-all;line-height:1.1;display:block;max-width:65px;">${s.smiles}</span>`;
+      else content = `<span class="item-smiles">${s.smiles}</span>`;
 
       const itemEl = document.createElement("div");
       itemEl.className = classes;

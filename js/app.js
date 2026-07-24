@@ -68,6 +68,8 @@ const TRANSLATIONS = {
     deck_version_label: "Verze balíčku",
     gen_ver_q3: "Základní (q=3)", gen_ver_q4: "Rozšířený (q=4)", gen_ver_q5: "Pokročilý (q=5)", gen_ver_q7: "SNFG Atlas (q=7)",
     ver_basic: "Základní (q=3, 13 cukrů)", ver_extended: "Rozšířený (q=4, 21 cukrů)", ver_complete: "SNFG Atlas (q=7, 57 cukrů)",
+    feat_math_title: "Dobble",
+    feat_math_desc: "Základním principem hry je, že libovolné dvě karty v balíčku sdílejí <strong>přesně jeden</strong> společný prvek. Úkolem hráčů je tuto shodu najít a pojmenovat dříve než soupeři!",
     search_placeholder: "Hledat podle názvu, zkratky nebo vzorce...", filter_all: "Všechny",
     btn_print: "Tisknout sadu karet", preview_title: "Náhled karet", btn_regenerate: "Přegenerovat sady",
     footer_text: "<p>&copy; 2026 Glyco-Dobble. Součást <a href=\"https://karelberka.github.io/bio-dobble/\" style=\"color: var(--primary); font-weight: 700;\">BioDobble Portal</a>. Autor: <a href=\"https://karelberka.github.io\" target=\"_blank\" rel=\"noopener\" style=\"color: var(--primary); font-weight: 700; text-decoration: none;\">Karel Berka</a>. <a href=\"https://github.com/KarelBerka/glyco-dobble\" target=\"_blank\" rel=\"noopener\" style=\"color: var(--primary); font-weight: 700; text-decoration: none;\">GitHub</a>.</p>"
@@ -80,6 +82,8 @@ const TRANSLATIONS = {
     deck_version_label: "Deck Version",
     gen_ver_q3: "Basic (q=3)", gen_ver_q4: "Extended (q=4)", gen_ver_q5: "Advanced (q=5)", gen_ver_q7: "SNFG Atlas (q=7)",
     ver_basic: "Basic (q=3, 13 sugars)", ver_extended: "Extended (q=4, 21 sugars)", ver_complete: "SNFG Atlas (q=7, 57 sugars)",
+    feat_math_title: "Dobble",
+    feat_math_desc: "The core principle of Dobble is that any two cards in the deck share <strong>exactly one</strong> matching item. Players race to find and name the matching symbol faster than opponents!",
     search_placeholder: "Search by name, code, or formula...", filter_all: "All",
     btn_print: "Print Card Deck", preview_title: "Card Preview", btn_regenerate: "Regenerate Decks",
     footer_text: "<p>&copy; 2026 Glyco-Dobble. Part of <a href=\"https://karelberka.github.io/bio-dobble/\" style=\"color: var(--primary); font-weight: 700;\">BioDobble Portal</a>. Author: <a href=\"https://karelberka.github.io\" target=\"_blank\" rel=\"noopener\" style=\"color: var(--primary); font-weight: 700; text-decoration: none;\">Karel Berka</a>. <a href=\"https://github.com/KarelBerka/glyco-dobble\" target=\"_blank\" rel=\"noopener\" style=\"color: var(--primary); font-weight: 700; text-decoration: none;\">GitHub</a>.</p>"
@@ -92,6 +96,8 @@ const TRANSLATIONS = {
     deck_version_label: "Deck-Version",
     gen_ver_q3: "Basis (q=3)", gen_ver_q4: "Erweitert (q=4)", gen_ver_q5: "Fortgeschritten (q=5)", gen_ver_q7: "SNFG Atlas (q=7)",
     ver_basic: "Basis (q=3, 13 Zucker)", ver_extended: "Erweitert (q=4, 21 Zucker)", ver_complete: "SNFG Atlas (q=7, 57 Zucker)",
+    feat_math_title: "Dobble",
+    feat_math_desc: "Das Grundprinzip des Spiels ist, dass zwei beliebige Karten im Deck <strong>genau ein</strong> gemeinsames Symbol teilen. Wer die Übereinstimmung zuerst findet, gewinnt!",
     search_placeholder: "Suchen nach Name, Code oder Formel...", filter_all: "Alle",
     btn_print: "Kartensatz drucken", preview_title: "Kartenvorschau", btn_regenerate: "Decks neu generieren",
     footer_text: "<p>&copy; 2026 Glyco-Dobble. Teil von <a href=\"https://karelberka.github.io/bio-dobble/\" style=\"color: var(--primary); font-weight: 700;\">BioDobble Portal</a>. Autor: <a href=\"https://karelberka.github.io\" target=\"_blank\" rel=\"noopener\" style=\"color: var(--primary); font-weight: 700; text-decoration: none;\">Karel Berka</a>. <a href=\"https://github.com/KarelBerka/glyco-dobble\" target=\"_blank\" rel=\"noopener\" style=\"color: var(--primary); font-weight: 700; text-decoration: none;\">GitHub</a>.</p>"
@@ -104,6 +110,8 @@ const TRANSLATIONS = {
     deck_version_label: "Version du jeu",
     gen_ver_q3: "De base (q=3)", gen_ver_q4: "Étendu (q=4)", gen_ver_q5: "Avancé (q=5)", gen_ver_q7: "SNFG Atlas (q=7)",
     ver_basic: "De base (q=3, 13 sucres)", ver_extended: "Étendu (q=4, 21 sucres)", ver_complete: "SNFG Atlas (q=7, 57 sucres)",
+    feat_math_title: "Dobble",
+    feat_math_desc: "Le principe fondamental du jeu est que deux cartes quelconques du paquet partagent <strong>exactement un</strong> symbole commun. Trouvez la correspondance avant vos adversaires !",
     search_placeholder: "Rechercher par nom, code...", filter_all: "Tous",
     btn_print: "Imprimer le jeu", preview_title: "Aperçu des cartes", btn_regenerate: "Régénérer",
     footer_text: "<p>&copy; 2026 Glyco-Dobble. Fait partie de <a href=\"https://karelberka.github.io/bio-dobble/\" style=\"color: var(--primary); font-weight: 700;\">BioDobble Portal</a>. Auteur: <a href=\"https://karelberka.github.io\" target=\"_blank\" rel=\"noopener\" style=\"color: var(--primary); font-weight: 700; text-decoration: none;\">Karel Berka</a>. <a href=\"https://github.com/KarelBerka/glyco-dobble\" target=\"_blank\" rel=\"noopener\" style=\"color: var(--primary); font-weight: 700; text-decoration: none;\">GitHub</a>.</p>"
@@ -418,21 +426,21 @@ function renderGeneratorPreview(recompute = true) {
       const s = item.symbol;
       const rep = item.repType;
       const rot = rotateEnabled ? Math.floor(Math.random() * 360) : 0;
-      const scale = 0.85;
+      const scale = 1.1;
 
       let content = "";
       // 0: Local Name, 1: Code3, 2: SNFG, 3: 2D, 4: 3D, 5: Formula, 6: SMILES
       if (rep === 0) content = `<span class="item-text">${getSugarName(s, lang)}</span>`;
-      else if (rep === 1) content = `<span class="item-text">${s.code3}</span>`;
-      else if (rep === 2) content = renderSNFGToSVG(s.snfg, 48, 48);
-      else if (rep === 3) content = renderStructureToSVG(s.structure, 68, 68);
+      else if (rep === 1) content = `<span class="item-code3">${s.code3}</span>`;
+      else if (rep === 2) content = renderSNFGToSVG(s.snfg, 68, 68);
+      else if (rep === 3) content = renderStructureToSVG(s.structure, 92, 92);
       else if (rep === 4) {
         // Clean filename
         const clean_code = s.code3.toLowerCase().replace("(", "_").replace(")", "_").replace(":", "_").replace("/", "_");
-        content = `<img src="assets/structures/${clean_code}.png" style="width:84px;height:84px;object-fit:contain;" onerror="this.style.display='none'">`;
+        content = `<img src="assets/structures/${clean_code}.png" style="width:105px;height:105px;object-fit:contain;" onerror="this.style.display='none'">`;
       }
       else if (rep === 5) content = `<span class="item-condensed">${s.formula}</span>`;
-      else content = `<span class="item-smiles" style="font-size:0.55rem;word-break:break-all;line-height:1.1;display:block;max-width:65px;">${s.smiles}</span>`;
+      else content = `<span class="item-smiles">${s.smiles}</span>`;
 
       itemsHTML += `
         <div class="card-item" style="--x: ${pos.x}%; --y: ${pos.y}%; --scale: ${scale} ; --rot: ${rot}deg;">
@@ -487,18 +495,18 @@ function renderHeroCards() {
       let classes = "card-item";
 
       if (rep === 0) content = `<span class="item-text">${getSugarName(s, lang)}</span>`;
-      else if (rep === 1) content = `<span class="item-text">${s.code3}</span>`;
-      else if (rep === 2) content = renderSNFGToSVG(s.snfg, 44, 44);
-      else if (rep === 3) content = renderStructureToSVG(s.structure, 56, 56);
+      else if (rep === 1) content = `<span class="item-code3">${s.code3}</span>`;
+      else if (rep === 2) content = renderSNFGToSVG(s.snfg, 64, 64);
+      else if (rep === 3) content = renderStructureToSVG(s.structure, 84, 84);
       else if (rep === 4) {
         const clean_code = s.code3.toLowerCase().replace("(", "_").replace(")", "_").replace(":", "_").replace("/", "_");
-        content = `<img src="assets/structures/${clean_code}.png" style="width:56px;height:56px;object-fit:contain;" onerror="this.style.display='none'">`;
+        content = `<img src="assets/structures/${clean_code}.png" style="width:96px;height:96px;object-fit:contain;" onerror="this.style.display='none'">`;
       } else content = `<span class="item-condensed">${s.formula}</span>`;
 
       const rot = (idx * 40) % 360;
 
       html += `
-        <div class="${classes}" style="--x: ${pos.x}%; --y: ${pos.y}%; --scale: 0.85; --rot: ${rot}deg;">
+        <div class="${classes}" style="--x: ${pos.x}%; --y: ${pos.y}%; --scale: 1.1; --rot: ${rot}deg;">
           ${content}
         </div>
       `;
