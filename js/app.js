@@ -375,6 +375,37 @@ function initGenerator() {
   });
 }
 
+function getItemDimensions(k) {
+  if (k >= 8) { // q=7 (8 items per card)
+    return {
+      scale: 0.72,
+      snfgSize: 42,
+      struct2dSize: 54,
+      img3dSize: 60,
+      textClass: "item-text item-text-small",
+      code3Class: "item-code3 item-code3-small"
+    };
+  } else if (k === 6) { // q=5 (6 items per card)
+    return {
+      scale: 0.90,
+      snfgSize: 54,
+      struct2dSize: 72,
+      img3dSize: 80,
+      textClass: "item-text",
+      code3Class: "item-code3"
+    };
+  } else { // k <= 5 (q=3, q=4)
+    return {
+      scale: 1.10,
+      snfgSize: 68,
+      struct2dSize: 92,
+      img3dSize: 105,
+      textClass: "item-text",
+      code3Class: "item-code3"
+    };
+  }
+}
+
 function renderGeneratorPreview(recompute = true) {
   const grid = document.getElementById("generator-cards-grid");
   if (!grid) return;
@@ -399,12 +430,13 @@ function renderGeneratorPreview(recompute = true) {
   grid.innerHTML = "";
   const lang = window.currentLang;
   const k = q + 1;
+  const dims = getItemDimensions(k);
 
   let positions = [];
   if (k === 4) positions = [{x:30,y:30},{x:70,y:30},{x:30,y:70},{x:70,y:70}];
   else if (k === 5) positions = [{x:50,y:50},{x:27,y:27},{x:73,y:27},{x:27,y:73},{x:73,y:73}];
   else if (k === 6) positions = [{x:50,y:25},{x:75,y:40},{x:75,y:70},{x:50,y:80},{x:25,y:70},{x:25,y:40}];
-  else positions = [{x:50,y:50},{x:50,y:20},{x:78,y:32},{x:82,y:62},{x:62,y:82},{x:38,y:82},{x:18,y:62},{x:22,y:32}];
+  else positions = [{x:50,y:50},{x:50,y:18},{x:78,y:30},{x:82,y:62},{x:64,y:82},{x:36,y:82},{x:18,y:62},{x:22,y:30}];
 
   const printLayoutSelect = document.getElementById("set-print-layout");
   const layoutVal = printLayoutSelect ? printLayoutSelect.value : "6";
@@ -426,18 +458,18 @@ function renderGeneratorPreview(recompute = true) {
       const s = item.symbol;
       const rep = item.repType;
       const rot = rotateEnabled ? Math.floor(Math.random() * 360) : 0;
-      const scale = 1.1;
+      const scale = dims.scale;
 
       let content = "";
       // 0: Local Name, 1: Code3, 2: SNFG, 3: 2D, 4: 3D, 5: Formula, 6: SMILES
-      if (rep === 0) content = `<span class="item-text">${getSugarName(s, lang)}</span>`;
-      else if (rep === 1) content = `<span class="item-code3">${s.code3}</span>`;
-      else if (rep === 2) content = renderSNFGToSVG(s.snfg, 68, 68);
-      else if (rep === 3) content = renderStructureToSVG(s.structure, 92, 92);
+      if (rep === 0) content = `<span class="${dims.textClass}">${getSugarName(s, lang)}</span>`;
+      else if (rep === 1) content = `<span class="${dims.code3Class}">${s.code3}</span>`;
+      else if (rep === 2) content = renderSNFGToSVG(s.snfg, dims.snfgSize, dims.snfgSize);
+      else if (rep === 3) content = renderStructureToSVG(s.structure, dims.struct2dSize, dims.struct2dSize);
       else if (rep === 4) {
         // Clean filename
         const clean_code = s.code3.toLowerCase().replace("(", "_").replace(")", "_").replace(":", "_").replace("/", "_");
-        content = `<img src="assets/structures/${clean_code}.png" style="width:105px;height:105px;object-fit:contain;" onerror="this.style.display='none'">`;
+        content = `<img src="assets/structures/${clean_code}.png" style="width:${dims.img3dSize}px;height:${dims.img3dSize}px;object-fit:contain;" onerror="this.style.display='none'">`;
       }
       else if (rep === 5) content = `<span class="item-condensed">${s.formula}</span>`;
       else content = `<span class="item-smiles">${s.smiles}</span>`;

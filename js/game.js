@@ -168,24 +168,33 @@ class GlycoDobbleGame {
     const lang = window.currentLang || "cs";
     const rotateElem = document.getElementById("set-random-rotation");
     const rotateEnabled = rotateElem ? rotateElem.checked === true : false;
+    const k = cardData.items.length;
+    
+    // Dynamic dimensions depending on item count k (e.g. k=8 for q=7)
+    let dims = { scale: 1.05, snfgSize: 68, struct2dSize: 92, img3dSize: 105, textClass: "item-text", code3Class: "item-code3" };
+    if (k >= 8) {
+      dims = { scale: 0.72, snfgSize: 42, struct2dSize: 54, img3dSize: 60, textClass: "item-text item-text-small", code3Class: "item-code3 item-code3-small" };
+    } else if (k === 6) {
+      dims = { scale: 0.90, snfgSize: 54, struct2dSize: 72, img3dSize: 80, textClass: "item-text", code3Class: "item-code3" };
+    }
 
     cardData.items.forEach((item, posIdx) => {
       const pos = positions[posIdx] || {x:50,y:50};
       const s = item.symbol;
       const rep = item.repType;
       const rot = rotateEnabled ? Math.floor(Math.random() * 360) : 0;
-      const scale = 1.05 + Math.random() * 0.15;
+      const scale = dims.scale * (0.95 + Math.random() * 0.1);
 
       let content = "";
       let classes = "card-item";
 
-      if (rep === 0) content = `<span class="item-text">${getSugarName(s, lang)}</span>`;
-      else if (rep === 1) content = `<span class="item-code3">${s.code3}</span>`;
-      else if (rep === 2) content = renderSNFGToSVG(s.snfg, 68, 68);
-      else if (rep === 3) content = renderStructureToSVG(s.structure, 92, 92);
+      if (rep === 0) content = `<span class="${dims.textClass}">${getSugarName(s, lang)}</span>`;
+      else if (rep === 1) content = `<span class="${dims.code3Class}">${s.code3}</span>`;
+      else if (rep === 2) content = renderSNFGToSVG(s.snfg, dims.snfgSize, dims.snfgSize);
+      else if (rep === 3) content = renderStructureToSVG(s.structure, dims.struct2dSize, dims.struct2dSize);
       else if (rep === 4) {
         const cleanCode = s.code3.toLowerCase().replace("(", "_").replace(")", "_").replace(":", "_").replace("/", "_");
-        content = `<img src="assets/structures/${cleanCode}.png" style="width:105px;height:105px;object-fit:contain;" onerror="this.style.display='none'">`;
+        content = `<img src="assets/structures/${cleanCode}.png" style="width:${dims.img3dSize}px;height:${dims.img3dSize}px;object-fit:contain;" onerror="this.style.display='none'">`;
       }
       else if (rep === 5) content = `<span class="item-condensed">${s.formula}</span>`;
       else content = `<span class="item-smiles">${s.smiles}</span>`;

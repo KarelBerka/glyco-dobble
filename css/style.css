@@ -126,7 +126,9 @@ main { flex-grow: 1; max-width: 1200px; width: 100%; margin: 0 auto; padding: 2r
 .card-item:hover { transform: translate(-50%, -50%) rotate(var(--rot)) scale(calc(var(--scale) * 1.15)); z-index: 10; }
 .card-item span { color: #0f172a !important; font-weight: 800; text-shadow: 0 0 4px #ffffff; }
 .card-item .item-text { display: inline-block; max-width: 105px; white-space: normal; word-wrap: break-word; overflow-wrap: break-word; word-break: break-word; hyphens: auto; line-height: 1.15; font-size: 1.05rem; font-weight: 800; text-align: center; }
+.card-item .item-text-small { font-size: 0.82rem !important; max-width: 75px !important; line-height: 1.1; }
 .card-item .item-code3 { display: inline-block; font-size: 1.45rem; font-weight: 900; color: #0284c7 !important; letter-spacing: -0.5px; text-shadow: 0 0 5px #ffffff; text-align: center; }
+.card-item .item-code3-small { font-size: 1.15rem !important; }
 .card-item .item-condensed { display: inline-block; max-width: 105px; white-space: normal; word-wrap: break-word; overflow-wrap: break-word; word-break: break-word; line-height: 1.1; font-size: 0.95rem; font-weight: 800; font-family: monospace, var(--font-primary); text-align: center; }
 .card-item .item-smiles { display: inline-block; max-width: 85px; font-size: 0.7rem; font-weight: 700; word-break: break-all; line-height: 1.1; font-family: monospace; text-align: center; }
 .card-item svg { display: block; margin: 0 auto; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.1)); }
