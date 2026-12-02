@@ -95,6 +95,8 @@ class GlycoDobbleGame {
     this.timeLeft = 60;
 
     const currentVer = window.currentGlycoVersion || "extended";
+    this.currentLevel = currentVer;
+    window.GameAnalytics && window.GameAnalytics.start(this.currentLevel);
     const q = currentVer === "basic" ? 3 : (currentVer === "complete" ? 7 : 4);
     const pool = getSugarsForVersion(currentVer);
     this.deck = generateDobbleDeck(pool, q, true, [0, 1, 2, 3, 4]);
@@ -168,7 +170,6 @@ class GlycoDobbleGame {
     const lang = window.currentLang || "cs";
     const rotateElem = document.getElementById("set-random-rotation");
     const rotateEnabled = rotateElem ? rotateElem.checked === true : false;
-    const k = cardData.items.length;
     
     // Dynamic dimensions depending on item count k (e.g. k=8 for q=7)
     let dims = { scale: 1.05, snfgSize: 68, struct2dSize: 92, img3dSize: 105, textClass: "item-text", code3Class: "item-code3" };
@@ -237,7 +238,9 @@ class GlycoDobbleGame {
   }
 
   endGame() {
+    const wasPlaying = this.gameState === "playing";
     this.gameState = "gameover";
+    if (wasPlaying && window.GameAnalytics) window.GameAnalytics.complete(this.currentLevel || window.currentGlycoVersion || "extended");
     this.playSound("gameover");
     if (this.score > this.highScore) {
       this.highScore = this.score;
